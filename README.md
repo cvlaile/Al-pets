@@ -37,7 +37,7 @@ npm run test:e2e
 
 ## GitHub Pages 与 iPhone
 
-**部署状态：未部署。实际 URL：暂无。** 当前工作区没有配置 GitHub 远端，未上传工程或素材。
+**部署状态：已部署。实际 URL：https://cvlaile.github.io/Al-pets/**（2026-12-17 首次部署，仓库 `cvlaile/Al-pets` 为公开仓库）。iPhone 真机验收尚待执行。
 
 1. 在 GitHub 创建空的私有仓库 `pettwin-pwa`，根据 GitHub 提示在本机完成登录，然后在本项目目录执行：
 
