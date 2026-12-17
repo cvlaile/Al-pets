@@ -1,0 +1,16 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.env*
+*.p12
+*.p8
+*.mobileprovision
+*.xcuserstate
+xcuserdata/
+DerivedData/
+ios/Generated/
+ios/PetTwin.xcodeproj/
+.DS_Store
+
+release/

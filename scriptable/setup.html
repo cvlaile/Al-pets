@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>添加宠伴主屏幕小组件</title>
+  <style>
+    body { font: 16px/1.6 system-ui, sans-serif; background:#e9f1e9; color:#243e33; margin:0 }
+    main { width:min(92%, 500px); margin:18px auto; padding-bottom:24px }
+    header { display:flex; gap:12px; align-items:center }
+    h1 { font-size:24px; line-height:1.25 }
+    img { width:58px; height:70px; object-fit:contain }
+    li { margin-block:12px }
+    a { color:#286249 }
+    button { font:inherit; padding:10px 16px; border:0; border-radius:12px; color:white; background:#306a53 }
+    textarea { display:block; margin-top:10px; width:100%; height:66px; box-sizing:border-box; font:14px monospace }
+    @media(prefers-color-scheme:dark) {
+      body { background:#14231e; color:#ecf5ee } a { color:#94cdb0 }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header><img src="./preview.png" alt=""><h1>添加宠伴主屏幕小组件</h1></header>
+  <ol>
+    <li>从 App Store 安装 <a href="https://apps.apple.com/cn/app/scriptable/id1405459188">Scriptable</a>。</li>
+    <li>点下方「复制脚本」。在 Scriptable 点「＋」新建脚本，粘贴并命名为「宠伴」。点运行按钮 ▶，确认能看到比熊，然后保存。</li>
+    <li>长按主屏幕空白处，点「编辑 → 添加小组件」，搜索 Scriptable，选小号或中号。添加后长按小组件 →「编辑小组件」→「Script」→「宠伴」。</li>
+  </ol>
+  <button id="copy" type="button">复制脚本</button>
+  <p id="status" role="status"></p>
+  <details id="manual">
+    <summary>手动复制或下载</summary>
+    <textarea id="script" readonly aria-label="宠伴脚本代码" spellcheck="false">__SCRIPT__</textarea>
+    <a href="./companion.js" download="PetTwin.js">下载 PetTwin.js</a>
+  </details>
+  <p>图片随脚本保存。安装后可拔线，主屏幕显示由 iOS 定时更新。点小组件可在 Scriptable 查看大图。</p>
+</main>
+<script>
+  const code = document.querySelector('#script');
+  const status = document.querySelector('#status');
+  const details = document.querySelector('#manual');
+  document.querySelector('#copy').addEventListener('click', () => {
+    details.open = true;
+    code.focus({preventScroll: true});
+    code.select();
+    code.setSelectionRange(0, code.value.length);
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    if (copied) details.open = false;
+    status.textContent = copied ? '已复制，可以切到 Scriptable 粘贴。' : '请长按代码，选择「全选 → 拷贝」。';
+  });
+</script>
+</body>
+</html>
+

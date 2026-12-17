@@ -1,0 +1,39 @@
+name: PetTwin iOS simulator
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['ios/**', 'assets/bichon/**', 'scripts/ios-assets.mjs', '.github/workflows/ios.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  simulator-build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: brew install xcodegen
+      - run: node scripts/ios-assets.mjs
+      - run: xcodegen generate --spec ios/project.yml
+      - name: Build unsigned simulator app and widget
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/PetTwin.xcodeproj -scheme PetTwin -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/DerivedData \
+            CODE_SIGNING_ALLOWED=NO build | tee ios/xcodebuild.log
+          app=ios/DerivedData/Build/Products/Debug-iphonesimulator/PetTwin.app
+          test -f "$app/pet.json"
+          test -f "$app/pet_idle.webp"
+          test -f "$app/PlugIns/PetTwinWidget.appex/pet_rest.webp"
+          ditto -c -k --keepParent "$app" ios/PetTwin-simulator.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pettwin-ios-simulator
+          path: |
+            ios/xcodebuild.log
+            ios/PetTwin-simulator.zip
+          retention-days: 7

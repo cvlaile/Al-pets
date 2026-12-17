@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "id": "pettwin-bichon-01",
+    "displayName": "我的白色比熊",
+    "species": "dog",
+    "breed": "比熊犬",
+    "features": [
+      "白色卷毛",
+      "圆头",
+      "深色眼鼻",
+      "卷尾"
+    ],
+    "provenance": "PetTwin V0.3"
+  },
+  "assetManifest": {
+    "version": 1,
+    "canvas": {
+      "width": 424,
+      "height": 528
+    },
+    "frames": {
+      "pet_idle": "pet_idle.webp",
+      "pet_rest": "pet_rest.webp",
+      "pet_blink_half": "pet_blink_half.webp",
+      "pet_blink_closed": "pet_blink_closed.webp",
+      "pet_walk_left_00": "pet_walk_left_00.webp",
+      "pet_walk_left_01": "pet_walk_left_01.webp",
+      "pet_walk_left_02": "pet_walk_left_02.webp",
+      "pet_walk_left_03": "pet_walk_left_03.webp",
+      "pet_walk_left_04": "pet_walk_left_04.webp",
+      "pet_walk_left_05": "pet_walk_left_05.webp",
+      "pet_walk_left_06": "pet_walk_left_06.webp",
+      "pet_walk_left_07": "pet_walk_left_07.webp",
+      "pet_walk_left_08": "pet_walk_left_08.webp",
+      "pet_walk_left_09": "pet_walk_left_09.webp",
+      "pet_walk_left_10": "pet_walk_left_10.webp",
+      "pet_walk_left_11": "pet_walk_left_11.webp",
+      "pet_walk_right_00": "pet_walk_right_00.webp",
+      "pet_walk_right_01": "pet_walk_right_01.webp",
+      "pet_walk_right_02": "pet_walk_right_02.webp",
+      "pet_walk_right_03": "pet_walk_right_03.webp",
+      "pet_walk_right_04": "pet_walk_right_04.webp",
+      "pet_walk_right_05": "pet_walk_right_05.webp",
+      "pet_walk_right_06": "pet_walk_right_06.webp",
+      "pet_walk_right_07": "pet_walk_right_07.webp",
+      "pet_walk_right_08": "pet_walk_right_08.webp",
+      "pet_walk_right_09": "pet_walk_right_09.webp",
+      "pet_walk_right_10": "pet_walk_right_10.webp",
+      "pet_walk_right_11": "pet_walk_right_11.webp"
+    },
+    "animations": {
+      "idle": [
+        "pet_idle"
+      ],
+      "rest": [
+        "pet_rest"
+      ],
+      "sleep": [
+        "pet_rest"
+      ],
+      "wake": [
+        "pet_blink_half",
+        "pet_idle"
+      ],
+      "blink": [
+        "pet_blink_half",
+        "pet_blink_closed",
+        "pet_blink_half"
+      ],
+      "walkLeft": [
+        "pet_walk_left_00",
+        "pet_walk_left_01",
+        "pet_walk_left_02",
+        "pet_walk_left_03",
+        "pet_walk_left_04",
+        "pet_walk_left_05",
+        "pet_walk_left_06",
+        "pet_walk_left_07",
+        "pet_walk_left_08",
+        "pet_walk_left_09",
+        "pet_walk_left_10",
+        "pet_walk_left_11"
+      ],
+      "walkRight": [
+        "pet_walk_right_00",
+        "pet_walk_right_01",
+        "pet_walk_right_02",
+        "pet_walk_right_03",
+        "pet_walk_right_04",
+        "pet_walk_right_05",
+        "pet_walk_right_06",
+        "pet_walk_right_07",
+        "pet_walk_right_08",
+        "pet_walk_right_09",
+        "pet_walk_right_10",
+        "pet_walk_right_11"
+      ]
+    }
+  },
+  "behaviorProfile": {
+    "id": "gentle-companion",
+    "defaultActivity": 50,
+    "states": [
+      "idle",
+      "walk",
+      "rest",
+      "sleep",
+      "wake",
+      "interact"
+    ]
+  }
+}

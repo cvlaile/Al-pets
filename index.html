@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#eaf0e8">
+  <meta name="description" content="和你的白色比熊数字分身一起散步、休息。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="宠伴">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles/app.css">
+  <title>宠伴 PetTwin · 我的数字宠物</title>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <img class="logo" src="./icon-192.png" width="40" height="40" alt="">
+      <div class="brand">PETTWIN · 宠伴</div>
+      <div class="status" id="network" role="status">正在检查网络</div>
+    </header>
+    <h1>今天，也一起待着吧。</h1>
+    <p class="subtitle" id="pet-name">我的白色比熊</p>
+    <section class="stage" id="stage" aria-label="宠物互动区域">
+      <button class="pet" id="pet" aria-label="抚摸白色比熊">
+        <img id="dog" src="./assets/bichon/pet_idle.webp" width="424" height="528" alt="" draggable="false">
+        <img id="previous-dog" alt="" draggable="false" hidden>
+      </button>
+      <span class="hearts" id="hearts" aria-hidden="true">♥ ♥</span>
+      <span class="state" id="state">正在待机</span>
+    </section>
+    <section class="panel" aria-label="宠物控制">
+      <div class="overline"><strong>陪伴模式</strong><span id="petcount" role="status">已抚摸 0 次</span></div>
+      <div class="actions">
+        <button class="action" data-mode="auto"><span class="emoji" aria-hidden="true">✨</span>自主</button>
+        <button class="action" data-mode="walk"><span class="emoji" aria-hidden="true">🐾</span>散步</button>
+        <button class="action" data-mode="idle"><span class="emoji" aria-hidden="true">👀</span>待机</button>
+        <button class="action" data-mode="rest"><span class="emoji" aria-hidden="true">💤</span>休息</button>
+      </div>
+      <div class="options">
+        <label for="size">宠物大小</label>
+        <input id="size" type="range" min="48" max="84" value="67">
+        <button class="toggle" id="pause" aria-pressed="false">暂停</button>
+      </div>
+      <details class="options settings">
+        <summary>陪伴设置</summary>
+        <label for="activity">活跃度 <output id="activity-value" for="activity"></output></label>
+        <input id="activity" type="range" min="0" max="100" value="50">
+        <label><input id="quiet" type="checkbox"> 安静模式</label>
+        <label><input id="reduced" type="checkbox"> 低动态</label>
+        <p id="system-motion" hidden>系统已开启减少动态效果。</p>
+      </details>
+      <a class="photo-link" href="./photo.html">用自己的照片创建宠物</a>
+    </section>
+    <footer class="foot">
+      <span id="offline" role="status"></span>
+      <button id="update" class="toggle" hidden>更新应用</button>
+      <span id="version"></span>
+    </footer>
+  </main>
+  <p id="pack-status" class="foot" role="status"></p>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

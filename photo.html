@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我的照片宠物 · 宠伴</title>
+<link rel="stylesheet" href="./styles/app.css">
+<link rel="stylesheet" href="./styles/photo.css">
+</head>
+<body>
+<main class="app photo-app">
+  <header class="header"><img class="logo" src="./icon-192.png" alt="" width="40" height="40"><a href="./">宠伴 · 演示比熊</a></header>
+  <h1 id="name">我的照片宠物</h1>
+  <section class="photo-stage" aria-label="宠物展示">
+    <button id="companion" type="button" aria-label="抚摸宠物" hidden><span class="portrait-window"><img id="portrait" alt=""></span></button>
+    <p id="empty">选一张清晰的宠物照片，即可预览。</p>
+  </section>
+  <p id="count" hidden></p>
+  <details class="framing" id="framing" hidden>
+    <summary>编辑构图</summary>
+    <label for="photo-zoom">放大</label><input id="photo-zoom" type="range" min="100" max="550" value="100">
+    <label for="photo-x">左右位置</label><input id="photo-x" type="range" min="0" max="100" value="50">
+    <label for="photo-y">上下位置</label><input id="photo-y" type="range" min="0" max="100" value="50">
+    <button id="reset-framing" class="toggle" type="button">恢复原构图</button>
+  </details>
+  <details class="framing" id="cutout-panel" hidden>
+    <summary>使用去背景形象</summary>
+    <p>在 iPhone「照片」中长按宠物，点「共享 → 存储到文件」。回到这里选取保存的透明图片。</p>
+    <label for="cutout-file">选取透明图片</label>
+    <input id="cutout-file" type="file" accept="image/png,image/webp">
+    <button id="clear-cutout" class="toggle" type="button" hidden>切回原照片</button>
+  </details>
+  <form id="import">
+    <label for="photos">选择 1–4 张照片</label>
+    <input id="photos" type="file" accept="image/*" multiple>
+    <label for="candidate" hidden id="candidate-label">预览照片</label>
+    <select id="candidate" aria-labelledby="candidate-label" hidden></select>
+    <label for="nickname">宠物名字（选填）</label>
+    <input id="nickname" maxlength="24" placeholder="我的照片宠物">
+    <button class="toggle" id="save" disabled>保存并使用</button>
+  </form>
+  <div class="photo-controls" id="controls" hidden>
+    <label><input id="pause-photo" type="checkbox"> 暂停动画</label>
+    <button class="toggle" id="delete" type="button">删除照片宠物</button>
+  </div>
+  <p id="feedback" role="status"></p>
+  <p class="subtitle">照片仅保存在当前浏览器。可使用原照片或导入透明抠图。清除浏览器数据会移除宠物。</p>
+</main>
+<script type="module" src="./src/photo-demo.js"></script>
+</body>
+</html>
+
+

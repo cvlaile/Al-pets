@@ -1,0 +1,26 @@
+.photo-app a { color: var(--accent); }
+.photo-stage { min-height: 240px; min-height: clamp(240px, 44svh, 420px); display: grid; place-items: center; background: var(--stage); border-radius: 24px; overflow: hidden; padding: 14px; margin-top: 12px; }
+.photo-stage button { border: 0; background: transparent; padding: 0; max-width: min(100%, 320px); }
+.photo-stage img { display: block; max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 18px; }
+.photo-stage .breathing img { animation: breathe 4.8s ease-in-out infinite; transform-origin: center bottom; }
+.photo-app form { display: grid; gap: 10px; margin-block: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
+.photo-app input:not([type=checkbox]), .photo-app select { min-width: 0; width: 100%; font: inherit; }
+.photo-app input:not([type=file], [type=checkbox]), .photo-app select { padding: 8px; border-radius: 8px; border: 1px solid var(--border); }
+.photo-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+#feedback { min-height: 1.5em; }
+@media (prefers-reduced-motion: reduce) { .photo-stage .breathing img { animation: none; } }
+
+.portrait-window { display: block; overflow: hidden; border-radius: 18px; }
+.photo-stage #portrait {
+  border-radius: 0;
+  transform: scale(var(--photo-zoom, 1));
+  transform-origin: var(--photo-x, 50%) var(--photo-y, 50%);
+}
+.photo-stage .breathing #portrait { animation: none; }
+.photo-stage .breathing .portrait-window { animation: breathe 4.8s ease-in-out infinite; transform-origin: center bottom; }
+.framing { padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+.framing summary { cursor: pointer; }
+.framing label { display: block; margin-top: 10px; }
+.framing .toggle { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .photo-stage .breathing .portrait-window { animation: none; } }
+.photo-stage .cutout img { max-width: min(100%, 280px); filter: drop-shadow(0 8px 9px #16352730); }
