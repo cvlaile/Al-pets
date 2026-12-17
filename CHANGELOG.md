@@ -1,5 +1,12 @@
 # 版本记录
 
+## 未发布
+
+- 照片宠物的主图与透明抠图改为二进制存入 IndexedDB（`pettwin-photo`），脱离 localStorage 约 5 MB 配额；旧版 localStorage 记录首次打开时自动迁移并移除，无法解析的旧记录会被丢弃；IndexedDB 不可用时回退到 localStorage。
+- 图片以 ArrayBuffer 加 MIME 类型持久化，避开 WebKit 的 IndexedDB 写入 Blob 失败的问题；展示改用对象 URL 并在替换或删除时释放。
+- 新增旧版记录解析单元测试，以及迁移、损坏记录恢复、离线持久化端到端测试；WebKit 与 Chromium 全部通过。
+- 文档补充锅贴实验现状与照片隐私边界决定。
+
 ## 0.4.0 · 2026-11-12
 
 - 审查 V0.3 的 7 项发布文件。28 张 WebP 逐字节保留，三个原有网页图标沿用。
